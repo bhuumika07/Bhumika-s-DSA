@@ -11,20 +11,15 @@
  */
 class Solution {
 public:
-    void solve(TreeNode* root , int &count , int maxi)
-    {
+    int count = 0;
+    void doit(TreeNode* root , int maxi){
         if(!root) return;
-        if( maxi <= root->val) count++;
-        maxi=max(maxi, root->val);
-        solve(root->left ,count, maxi );
-        solve(root->right,count,maxi);
-
+        if(root->val >= maxi) count++;
+        doit(root->left , max(root->val , maxi));
+        doit(root->right , max(root->val,maxi));
     }
     int goodNodes(TreeNode* root) {
-        if(!root) return 0;
-        int count = 0;
-        solve(root, count , root->val);
+        doit(root , INT_MIN);
         return count;
-        
     }
 };
