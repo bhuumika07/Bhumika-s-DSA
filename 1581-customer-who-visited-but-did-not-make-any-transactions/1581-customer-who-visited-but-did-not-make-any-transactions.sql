@@ -1,8 +1,9 @@
 # Write your MySQL query statement below
-select customer_id , count(*) as count_no_trans
+select v.customer_id , count(*) as count_no_trans
 from visits as v
-left join
-transactions as t on v.visit_id = t.visit_id
-where 
-t.visit_id is NULL
+left join 
+transactions as t 
+on v.visit_id = t.visit_id
+where transaction_id is NULL
 group by customer_id
+order by count_no_trans;
