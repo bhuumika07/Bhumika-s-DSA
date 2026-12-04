@@ -2,7 +2,7 @@ select
     round(
         count(
             distinct case when date_add(date(b.first_date) , interval 1 day) = date(a.event_date)
-            then a.player_id end
+            then b.player_id end
         )
      / count(distinct a.player_id) , 2) as fraction
     from (
