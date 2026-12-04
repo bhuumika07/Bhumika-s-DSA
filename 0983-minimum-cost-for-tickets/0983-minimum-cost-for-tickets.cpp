@@ -1,6 +1,6 @@
 class Solution {
 public:
-    int dp[366][500];
+    int dp[366][400];
     int doit(vector<int>& days, vector<int>& costs, int index , int period){
         if( index >= days.size()) return 0;
         if(days[index] < period) return dp[index][period] = doit(days,costs,index+1,period);
