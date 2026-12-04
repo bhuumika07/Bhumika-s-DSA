@@ -1,0 +1,2 @@
+# Write your MySQL query statement below
+select activity_date as day , count( distinct case when activity_type is not NULL then user_id end) as active_users from activity group by activity_date having DATEDIFF('2019-07-27', activity_date) BETWEEN 0 AND 29
