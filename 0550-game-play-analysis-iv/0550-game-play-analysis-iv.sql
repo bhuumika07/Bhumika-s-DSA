@@ -1,17 +1,11 @@
-SELECT
-    ROUND(
-        COUNT(DISTINCT CASE
-            WHEN DATE_ADD(f.first_date, INTERVAL 1 DAY) = DATE(a.event_date)
-            THEN f.player_id
-        END)
-        / COUNT(DISTINCT f.player_id),
-    2) AS fraction
-FROM (
-    SELECT
-        player_id,
-        MIN(event_date) AS first_date
-    FROM Activity
-    GROUP BY player_id
-) f
-LEFT JOIN Activity a
-    ON f.player_id = a.player_id;
+select
+    round(
+        count(
+            distinct case when date_add(date(b.first_date) , interval 1 day) = date(a.event_date)
+            then a.player_id end
+        )
+     / count(distinct a.player_id) , 2) as fraction
+    from (
+        select player_id , min(event_date) as first_date from activity group by player_id
+    ) as b 
+    left join activity a on a.player_id = b.player_id
