@@ -1,21 +1,21 @@
 class Solution {
 public:
-    bool doit( vector<int>&nums , int target , int index, vector<vector<int>>&dp){
-        if( target == 0) return 1;
-        if( index == 0 && target == nums[index]) return 1;
-        if( index == 0 && target != nums[index]) return 0;
-        if(dp[index][target] != -1) return dp[index][target];
-        int dont = doit(nums,target, index-1,dp);
-        int take = 0;
-        if(nums[index] <= target) take = doit(nums,target - nums[index] , index-1,dp);
-        return dp[index][target] =  dont || take;
-    }
     bool canPartition(vector<int>& nums) {
         int totalsum = 0; int n = nums.size();
         for( int x : nums) totalsum+=x;
         if( totalsum % 2 != 0) return 0;
         sort(nums.begin() , nums.end());
-        vector<vector<int>>dp( n , vector<int>(totalsum/2 + 1 , -1));
-        return doit(nums , totalsum/2 ,n-1, dp);
+        int target = totalsum/2;
+        if(target < nums[0]) return 0;
+        vector<vector<int>>dp( n , vector<int>(target + 1 , 0));
+        for( int i = 0; i<n; i++) dp[i][0] = 1;
+        dp[0][nums[0]] = 1;
+        for( int i = 1; i<n; i++){
+            for( int j =1; j<=target; j++){
+                dp[i][j] = dp[i-1][j];
+                if(nums[i] <= j) dp[i][j] = dp[i][j] || dp[i-1][ j - nums[i]];
+            }
+        }
+        return dp[n-1][target];
     }
 };
