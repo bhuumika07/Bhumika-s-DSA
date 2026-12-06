@@ -1,19 +1,21 @@
 class Solution {
 public:
-    bool doit( vector<int>&nums , int target , int sum , int index , vector<vector<int>>&dp){
-        if( sum > target) return 0;
-        if( sum == target) return 1;
-        if( index >= nums.size()) return 0;
-        if(dp[sum][index] != -1) return dp[sum][index];
-        int take = doit(nums , target , sum + nums[index] , index+1,dp);
-        int dont = doit( nums , target , sum , index+1,dp);
-        return dp[sum][index] = (take || dont);
+    bool doit( vector<int>&nums , int target , int index, vector<vector<int>>&dp){
+        if( target == 0) return 1;
+        if( index == 0 && target == nums[index]) return 1;
+        if( index == 0 && target != nums[index]) return 0;
+        if(dp[index][target] != -1) return dp[index][target];
+        int dont = doit(nums,target, index-1,dp);
+        int take = 0;
+        if(nums[index] <= target) take = doit(nums,target - nums[index] , index-1,dp);
+        return dp[index][target] =  dont || take;
     }
     bool canPartition(vector<int>& nums) {
-        int target = 0;
-        for( int x : nums) target += x;
-        if(target%2 != 0) return 0;
-        vector<vector<int>>dp(target/2 + 1 , vector<int>(nums.size() , -1));
-        return doit(nums,target/2,0,0,dp);
+        int totalsum = 0; int n = nums.size();
+        for( int x : nums) totalsum+=x;
+        if( totalsum % 2 != 0) return 0;
+        sort(nums.begin() , nums.end());
+        vector<vector<int>>dp( n , vector<int>(totalsum/2 + 1 , -1));
+        return doit(nums , totalsum/2 ,n-1, dp);
     }
 };
