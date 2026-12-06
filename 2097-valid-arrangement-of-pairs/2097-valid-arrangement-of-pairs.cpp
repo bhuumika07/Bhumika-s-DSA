@@ -1,57 +1,50 @@
 class Solution {
 public:
     vector<vector<int>> validArrangement(vector<vector<int>>& pairs) {
-        unordered_map<int, deque<int>> adjacencyMatrix;
-        unordered_map<int, int> inDegree, outDegree;
+        unordered_map<int, vector<int>> adj;
+        unordered_map<int, int> balance;
+        adj.reserve(pairs.size());
+        balance.reserve(pairs.size());
 
-        // Build the adjacency list and track in-degrees and out-degrees
-        for (const auto& pair : pairs) {
-            int start = pair[0], end = pair[1];
-            adjacencyMatrix[start].push_back(end);
-            outDegree[start]++;
-            inDegree[end]++;
+        for (const auto& edge : pairs) {
+            adj[edge[0]].push_back(edge[1]);
+            balance[edge[0]]++;
+            balance[edge[1]]--;
         }
 
-        vector<int> result;
-
-        // Helper lambda function for DFS traversal,
-        // you can make a seperate private function also
-        function<void(int)> visit = [&](int node) {
-            while (!adjacencyMatrix[node].empty()) {
-                int nextNode = adjacencyMatrix[node].front();
-                adjacencyMatrix[node].pop_front();
-                visit(nextNode);
-            }
-            result.push_back(node);
-        };
-
-        // Find the start node (outDegree == 1 + inDegree )
-        int startNode = -1;
-        for (const auto& entry : outDegree) {
-            int node = entry.first;
-            if (outDegree[node] == inDegree[node] + 1) {
-                startNode = node;
+        int start = pairs[0][0];
+        for (const auto& [node, deg] : balance) {
+            if (deg == 1) {
+                start = node;
                 break;
             }
         }
 
-        // If no such node exists, start from the first pair's first element
-        if (startNode == -1) {
-            startNode = pairs[0][0];
+        vector<vector<int>> result(pairs.size());
+        int write_idx = static_cast<int>(pairs.size()) - 1;
+        vector<int> st;
+        st.push_back(start);
+
+        int prev_node = -1;
+        bool has_prev = false;
+
+        while (!st.empty()) {
+            int curr = st.back();
+            auto& neighbors = adj[curr];
+            if (!neighbors.empty()) {
+                int next = neighbors.back();
+                neighbors.pop_back();
+                st.push_back(next);
+            } else {
+                st.pop_back();
+                if (has_prev) {
+                    result[write_idx--] = {curr, prev_node};
+                }
+                prev_node = curr;
+                has_prev = true;
+            }
         }
 
-        // Start DFS traversal
-        visit(startNode);
-
-        // Reverse the result since DFS gives us the path in reverse
-        reverse(result.begin(), result.end());
-
-        // Construct the result pairs
-        vector<vector<int>> pairedResult;
-        for (int i = 1; i < result.size(); ++i) {
-            pairedResult.push_back({result[i - 1], result[i]});
-        }
-
-        return pairedResult;
+        return result;
     }
 };
