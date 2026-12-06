@@ -10,19 +10,12 @@ public:
         vector< vector<int>> visited( n , vector<int>( m ,INT_MAX));
         for( int i = 0; i<grid.size(); i++){
             for( int j = 0; j<grid[0].size(); j++){
-               if( i == 0){
-                if( grid[i][j] & 1) {q.push({i,j,1}); visited[i][j] = 1;}
-               }
-               if(j==0){
-                // it shold be open on the left side
-                if(grid[i][j] & 8 ) {q.push({i,j,1}); visited[i][j] = 1;}
-               }
-               if( i==n-1){
-                if(grid[i][j] & 4) {q.push({i,j,1}); visited[i][j] = 1;}
-               }
-               if(j==m-1){
-                    if(grid[i][j] & 2) {q.push({i,j,1}); visited[i][j] = 1;}
-               }
+                bool flag = 0;
+               if( i == 0 &&  grid[i][j] & 1 ) flag = 1;
+               if(j==0 && grid[i][j] & 8) flag = 1;
+               if( i==n-1 && grid[i][j] & 4) flag = 1;
+               if(j==m-1 && grid[i][j] & 2) flag = 1;
+                    if(flag) {q.push({i,j,1}); visited[i][j] = 1;}
                
             }
         }
