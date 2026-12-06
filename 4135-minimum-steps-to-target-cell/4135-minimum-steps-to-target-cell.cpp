@@ -43,19 +43,15 @@ public:
                 if( nr < 0 || nc < 0 || nr >= n || nc >= m)continue;
                 if( visited[nr][nc] != INT_MAX) continue;
                 bool flag = 0;
-                if( i == 0 && grid[r][c] &2 && grid[nr][nc] & 8) {
-                   { q.push({nr , nc , cost+1}); flag = 1;}
-                    }
-                if( i == 1 && grid[r][c]& 8 && grid[nr][nc] & 2)  
-                   { q.push({nr , nc , cost+1}); flag = 1;}
-                    
-                if( i == 2 && grid[r][c]& 4 && grid[nr][nc] & 1)  
-                   { q.push({nr , nc , cost+1}); flag = 1;}
-                    
-                if( i == 3 && grid[r][c]& 1 &&  grid[nr][nc] & 4) 
-                   { q.push({nr , nc , cost+1}); flag = 1;}
+                if( i == 0 && grid[r][c] &2 && grid[nr][nc] & 8)  flag = 1;
 
-                if( flag ) visited[nr][nc] = cost + 1;
+                if( i == 1 && grid[r][c]& 8 && grid[nr][nc] & 2)  flag = 1;
+                    
+                if( i == 2 && grid[r][c]& 4 && grid[nr][nc] & 1) flag = 1;
+                    
+                if( i == 3 && grid[r][c]& 1 &&  grid[nr][nc] & 4) flag = 1;
+
+                if( flag ) { q.push({nr , nc , cost+1}); visited[nr][nc] = cost + 1;}
                     
             }
         }
