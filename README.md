@@ -122,6 +122,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | ------- |
 | [0022-generate-parentheses](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0022-generate-parentheses) |
 | [0039-combination-sum](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0039-combination-sum) |
+| [0051-n-queens](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0051-n-queens) |
 | [0113-path-sum-ii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0113-path-sum-ii) |
 | [0126-word-ladder-ii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0126-word-ladder-ii) |
 | [0282-expression-add-operators](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0282-expression-add-operators) |
@@ -794,6 +795,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0039-combination-sum](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0039-combination-sum) |
 | [0042-trapping-rain-water](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0042-trapping-rain-water) |
 | [0045-jump-game-ii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0045-jump-game-ii) |
+| [0051-n-queens](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0051-n-queens) |
 | [0053-maximum-subarray](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0053-maximum-subarray) |
 | [0055-jump-game](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0055-jump-game) |
 | [0059-spiral-matrix-ii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0059-spiral-matrix-ii) |
@@ -1635,4 +1637,8 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [2097-valid-arrangement-of-pairs](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/2097-valid-arrangement-of-pairs) |
+## Algorithm X
+|  |
+| ------- |
+| [0051-n-queens](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0051-n-queens) |
 <!---LeetCode Topics End-->
