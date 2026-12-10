@@ -812,6 +812,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0045-jump-game-ii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0045-jump-game-ii) |
 | [0051-n-queens](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0051-n-queens) |
 | [0053-maximum-subarray](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0053-maximum-subarray) |
+| [0054-spiral-matrix](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0054-spiral-matrix) |
 | [0055-jump-game](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0055-jump-game) |
 | [0059-spiral-matrix-ii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0059-spiral-matrix-ii) |
 | [0063-unique-paths-ii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0063-unique-paths-ii) |
@@ -1252,6 +1253,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0043-multiply-strings](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0043-multiply-strings) |
+| [0054-spiral-matrix](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0054-spiral-matrix) |
 | [0059-spiral-matrix-ii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0059-spiral-matrix-ii) |
 | [0289-game-of-life](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0289-game-of-life) |
 | [0735-asteroid-collision](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0735-asteroid-collision) |
@@ -1352,6 +1354,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 ## Matrix
 |  |
 | ------- |
+| [0054-spiral-matrix](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0054-spiral-matrix) |
 | [0059-spiral-matrix-ii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0059-spiral-matrix-ii) |
 | [0063-unique-paths-ii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0063-unique-paths-ii) |
 | [0064-minimum-path-sum](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0064-minimum-path-sum) |
