@@ -1,10 +1,6 @@
-SELECT e.employee_id
-FROM Employees e
-WHERE e.salary < 30000
-AND e.manager_id IS NOT NULL
-AND NOT EXISTS (
-    SELECT 1
-    FROM Employees m
-    WHERE m.employee_id = e.manager_id
-)
-ORDER BY e.employee_id;
+# Write your MySQL query statement below
+select e.employee_id from employees as e 
+where e.salary < 30000
+and e.manager_id is not null 
+and not exists (select 1 from employees as m where e.manager_id = m.employee_id )
+order by e.employee_id
