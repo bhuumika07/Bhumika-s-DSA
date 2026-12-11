@@ -2,7 +2,7 @@ class Solution {
 public:
     void setZeroes(vector<vector<int>>& matrix) {
         int n = matrix.size(); int m = matrix[0].size();
-        bool first = (matrix[0][0] == 0);
+      
         bool firstRow = 0;
         bool firstCol =0;
         for( int i=0; i<n; i++){
@@ -21,10 +21,10 @@ public:
             }
         }
         for( int i=1; i<m; i++) {
-            if(first  || firstRow) matrix[0][i] = 0;
+            if(firstRow) matrix[0][i] = 0;
         }
         for( int i=1; i<n;i++){
-            if(first || firstCol) matrix[i][0] = 0;
+            if( firstCol) matrix[i][0] = 0;
         }
     }
 };
