@@ -853,6 +853,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 | [0213-house-robber-ii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0213-house-robber-ii) |
 | [0216-combination-sum-iii](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0216-combination-sum-iii) |
 | [0221-maximal-square](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0221-maximal-square) |
+| [0238-product-of-array-except-self](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0238-product-of-array-except-self) |
 | [0268-missing-number](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0268-missing-number) |
 | [0283-move-zeroes](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0283-move-zeroes) |
 | [0284-peeking-iterator](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0284-peeking-iterator) |
@@ -1084,6 +1085,7 @@ A collection of LeetCode questions to ace the coding interview! - Created using 
 |  |
 | ------- |
 | [0209-minimum-size-subarray-sum](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0209-minimum-size-subarray-sum) |
+| [0238-product-of-array-except-self](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0238-product-of-array-except-self) |
 | [0410-split-array-largest-sum](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0410-split-array-largest-sum) |
 | [0848-shifting-letters](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0848-shifting-letters) |
 | [0930-binary-subarrays-with-sum](https://github.com/bhuumika07/Bhumika-s-DSA/tree/master/0930-binary-subarrays-with-sum) |
