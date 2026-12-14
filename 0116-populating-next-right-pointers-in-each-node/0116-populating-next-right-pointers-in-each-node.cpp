@@ -20,15 +20,19 @@ class Solution {
 public:
     Node* connect(Node* root) {
         if(!root) return NULL;
-        if(root->left){
-            root->left->next =  root->right;
+        Node* leftmost = root;
+        while(leftmost->left){
+            Node* curr = leftmost;
+            while(curr){
+                // connect the siblings
+                if(curr->left) curr->left->next =  curr->right;
 
-            if(root->next){
-                root->right->next = root->next->left;
+                if( curr->next){
+                    curr->right->next = curr->next->left;
+                }
+                curr = curr->next;
             }
-            connect(root->left);
-            connect(root->right);
-
+            leftmost = leftmost->left;
         }
         return root;
     }
