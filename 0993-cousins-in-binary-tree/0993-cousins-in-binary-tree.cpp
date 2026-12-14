@@ -1,41 +1,51 @@
-/**
- * Definition for a binary tree node.
- * struct TreeNode {
- *     int val;
- *     TreeNode *left;
- *     TreeNode *right;
- *     TreeNode() : val(0), left(nullptr), right(nullptr) {}
- *     TreeNode(int x) : val(x), left(nullptr), right(nullptr) {}
- *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
- * };
- */
 class Solution {
 public:
     bool isCousins(TreeNode* root, int x, int y) {
-        int level=1; 
-        unordered_map<int,TreeNode*>mpp;
-        deque<TreeNode*>dq;
-        dq.push_back(root);
 
-        while( !dq.empty() && root )
-        {
-            int size = dq.size();
-            mpp.clear();
-            for( int i=0; i<size; i++)
-            {
-                TreeNode* node = dq.front();
-                dq.pop_front();
-                if( node->left) {dq.push_back( node->left);
-                mpp[node->left->val]=node;}
-                if( node->right) {dq.push_back( node->right);
-                 mpp[node->right->val]=node;}
+        queue<TreeNode*> q;
+        q.push(root);
+
+        while (!q.empty()) {
+
+            int n = q.size();
+            bool foundX = false;
+            bool foundY = false;
+
+            for (int i = 0; i < n; i++) {
+
+                TreeNode* curr = q.front();
+                q.pop();
+
+                // Check if they are siblings
+                if (curr->left && curr->right) {
+                    if ((curr->left->val == x && curr->right->val == y) ||
+                        (curr->left->val == y && curr->right->val == x)) {
+                        return false;
+                    }
+                }
+
+                if (curr->left) {
+                    if (curr->left->val == x) foundX = true;
+                    if (curr->left->val == y) foundY = true;
+
+                    q.push(curr->left);
+                }
+
+                if (curr->right) {
+                    if (curr->right->val == x) foundX = true;
+                    if (curr->right->val == y) foundY = true;
+
+                    q.push(curr->right);
+                }
             }
-            if( mpp.find(x) != mpp.end() && mpp.find(y)!= mpp.end())
-            {
-                if( mpp[x] != mpp[y]) return 1;
-            }
+
+            // Both found at the same level
+            if (foundX && foundY) return true;
+
+            // Only one found at this level
+            if (foundX || foundY) return false;
         }
-        return 0;
-        
+
+        return false;
     }
 };
