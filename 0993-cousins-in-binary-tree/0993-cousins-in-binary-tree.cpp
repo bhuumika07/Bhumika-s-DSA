@@ -1,51 +1,34 @@
 class Solution {
 public:
-    bool isCousins(TreeNode* root, int x, int y) {
+    TreeNode* parentX = NULL;
+    TreeNode* parentY = NULL;
 
-        queue<TreeNode*> q;
-        q.push(root);
+    int depthX = -1;
+    int depthY = -1;
 
-        while (!q.empty()) {
+    void dfs(TreeNode* root, TreeNode* parent,
+             int depth, int x, int y) {
 
-            int n = q.size();
-            bool foundX = false;
-            bool foundY = false;
+        if (!root) return;
 
-            for (int i = 0; i < n; i++) {
-
-                TreeNode* curr = q.front();
-                q.pop();
-
-                // Check if they are siblings
-                if (curr->left && curr->right) {
-                    if ((curr->left->val == x && curr->right->val == y) ||
-                        (curr->left->val == y && curr->right->val == x)) {
-                        return false;
-                    }
-                }
-
-                if (curr->left) {
-                    if (curr->left->val == x) foundX = true;
-                    if (curr->left->val == y) foundY = true;
-
-                    q.push(curr->left);
-                }
-
-                if (curr->right) {
-                    if (curr->right->val == x) foundX = true;
-                    if (curr->right->val == y) foundY = true;
-
-                    q.push(curr->right);
-                }
-            }
-
-            // Both found at the same level
-            if (foundX && foundY) return true;
-
-            // Only one found at this level
-            if (foundX || foundY) return false;
+        if (root->val == x) {
+            parentX = parent;
+            depthX = depth;
         }
 
-        return false;
+        if (root->val == y) {
+            parentY = parent;
+            depthY = depth;
+        }
+
+        dfs(root->left, root, depth + 1, x, y);
+        dfs(root->right, root, depth + 1, x, y);
+    }
+
+    bool isCousins(TreeNode* root, int x, int y) {
+
+        dfs(root, NULL, 0, x, y);
+
+        return depthX == depthY && parentX != parentY;
     }
 };
